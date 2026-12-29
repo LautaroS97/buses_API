@@ -101,6 +101,11 @@ async function updateAllBusXml() {
         console.log(`[UPDATE] Finalizada en ${duration} ms – actualizados: ${updatedCount}, sin cambios: ${skippedCount}`);
     } catch (err) {
         console.error('[ERROR] Falló la actualización de ubicaciones:', err.message);
+        if (err.response) {
+            const { status, headers, data } = err.response;
+            const body = typeof data === 'string' ? data : JSON.stringify(data);
+            console.error(`[ERROR] Respuesta del proxy: status=${status} server=${headers.server || 'N/A'} cf-ray=${headers['cf-ray'] || 'N/A'} body=${String(body).replace(/\s+/g, ' ').slice(0, 500)}`);
+        }
     }
 }
 
